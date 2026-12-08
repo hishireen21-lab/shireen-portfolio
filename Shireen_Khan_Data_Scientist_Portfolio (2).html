@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shireen Khan | Data Scientist Portfolio</title>
+<style>
+:root{
+  --bg:#fffaf5;
+  --card:#ffffff;
+  --card2:#f7eee8;
+  --text:#3d3438;
+  --muted:#786b70;
+  --accent:#bd6687;
+  --accent2:#8c9b79;
+  --border:rgba(255,255,255,.10);
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body:before, body:after{
+  position:fixed;z-index:-1;pointer-events:none;opacity:.18;
+  font-size:clamp(110px,18vw,230px);line-height:1;
+  color:#bd6687;content:"✿";
+}
+body:before{top:90px;left:-42px;transform:rotate(-18deg)}
+body:after{right:-35px;bottom:30px;content:"❀";color:#8c9b79;transform:rotate(16deg)}
+.hero:after{
+  content:"❀  ✿  ❁";display:block;text-align:center;letter-spacing:18px;
+  color:#bd6687;opacity:.42;font-size:22px;margin-top:38px
+}
+.section-title:after{
+  content:"  ❀";font-size:.68em;color:#bd6687;vertical-align:middle
+}
+body{
+  margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:
+  radial-gradient(circle at 8% 12%, rgba(229,164,183,.20), transparent 22rem),
+  radial-gradient(circle at 92% 35%, rgba(169,190,151,.20), transparent 24rem),
+  linear-gradient(135deg,#fffaf5,#fff7f2 48%,#f8f2eb);
+  color:var(--text);line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+nav{
+  position:fixed;top:0;width:100%;z-index:20;
+  background:rgba(255,250,245,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{max-width:1150px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:21px;color:var(--accent)}
+.nav-links{display:flex;gap:20px;flex-wrap:wrap}
+.nav-links a{color:var(--muted);font-size:14px}
+.nav-links a:hover{color:var(--accent)}
+.container{max-width:1150px;margin:auto;padding:0 24px}
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:90px}
+.hero-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:50px;align-items:center}
+.badge{display:inline-block;padding:8px 14px;border:1px solid rgba(88,213,255,.3);border-radius:999px;color:var(--accent);background:rgba(88,213,255,.07);font-size:13px}
+h1{font-size:clamp(48px,8vw,88px);line-height:.95;margin:22px 0}
+.gradient{background:linear-gradient(90deg,var(--accent),#b58cff);-webkit-background-clip:text;color:transparent}
+.hero p{font-size:19px;color:var(--muted);max-width:700px}
+.buttons{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+.btn{padding:12px 20px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-weight:700}
+.btn.primary{background:linear-gradient(90deg,#bd6687,#8c9b79);color:white;border:0}
+.profile-card{
+  background:linear-gradient(145deg,rgba(229,164,183,.22),rgba(169,190,151,.20));
+  border:1px solid var(--border);border-radius:28px;padding:35px;text-align:center;
+  box-shadow:0 25px 80px rgba(0,0,0,.3)
+}
+.avatar{width:150px;height:150px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;
+  font-size:52px;font-weight:800;background:linear-gradient(135deg,#e9b4c5,#9eaf8d);}
+section{padding:100px 0}
+.section-title{font-size:38px;margin:0 0 12px}
+.section-sub{color:var(--muted);max-width:760px;margin-bottom:35px}
+.about-grid,.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{
+  background:rgba(255,255,255,.82);border:1px solid rgba(181,139,151,.22);border-radius:18px;
+  padding:25px;transition:.25s
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(88,213,255,.35)}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skill{padding:8px 12px;background:#f8eee9;border:1px solid rgba(181,139,151,.20);border-radius:999px;color:#65545b;font-size:14px}
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.project-number{color:var(--accent);font-size:13px;font-weight:800}
+.project h3{margin:8px 0;font-size:23px}
+.project p{color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{font-size:12px;padding:5px 9px;border-radius:6px;background:rgba(139,124,255,.13);color:#98536c}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:25px}
+.stat{padding:20px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:15px}
+.stat strong{display:block;font-size:30px;color:var(--accent)}
+.timeline{border-left:2px solid rgba(88,213,255,.25);padding-left:24px}
+.timeline-item{margin-bottom:28px}
+.timeline-item h3{margin:0}
+.timeline-item p{color:var(--muted)}
+.contact-item{padding:18px;border-bottom:1px solid var(--border)}
+footer{text-align:center;color:var(--muted);padding:40px 20px;border-top:1px solid var(--border)}
+@media(max-width:800px){
+ .hero-grid,.about-grid,.contact-grid,.project-grid{grid-template-columns:1fr}
+ .nav-links{display:none}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ h1{font-size:55px}
+}
+</style>
+</head>
+
+<body>
+<nav>
+ <div class="nav-inner">
+  <a class="logo" href="#home">SK.</a>
+  <div class="nav-links">
+   <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+   <a href="#education">Education</a><a href="#contact">Contact</a>
+  </div>
+ </div>
+</nav>
+
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-grid">
+   <div>
+    <span class="badge">✿ DATA SCIENCE • MACHINE LEARNING • AI ✿</span>
+    <h1>Hi, I'm <span class="gradient">Shireen Khan</span>.</h1>
+    <p>
+      Data Scientist and AI enthusiast focused on transforming data into useful
+      insights, predictive models, intelligent applications, and practical technology projects.
+    </p>
+    <div class="buttons">
+      <a class="btn primary" href="#projects">Explore My Projects</a>
+      <a class="btn" href="#contact">Contact Me</a>
+    </div>
+   </div>
+   <div class="profile-card">
+    <div class="avatar">✿<span style="font-size:25px;display:block;margin-top:-18px">SK</span></div>
+    <h2>Shireen Khan</h2>
+    <p>Data Scientist</p>
+    <div class="skills" style="justify-content:center">
+      <span class="skill">Python</span><span class="skill">ML</span>
+      <span class="skill">AI</span><span class="skill">Data Analytics</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="container">
+  <h2 class="section-title">About Me</h2>
+  <p class="section-sub">A portfolio of my learning, experiments, machine-learning work and AI projects.</p>
+  <div class="about-grid">
+   <div class="card">
+    <h3>👩‍💻 Professional Profile</h3>
+    <p>
+      I am a Data Science and Artificial Intelligence learner with an interest in
+      machine learning, predictive analytics, automation, natural language processing,
+      computer vision, and intelligent software systems.
+    </p>
+    <p>
+      My projects combine Python programming, data analysis, visualization and
+      machine-learning techniques to build practical solutions.
+    </p>
+   </div>
+   <div class="card">
+    <h3>🎯 Areas of Interest</h3>
+    <div class="skills">
+      <span class="skill">Data Science</span><span class="skill">Machine Learning</span>
+      <span class="skill">Artificial Intelligence</span><span class="skill">Predictive Analytics</span>
+      <span class="skill">NLP</span><span class="skill">Computer Vision</span>
+      <span class="skill">Data Visualization</span><span class="skill">Automation</span>
+    </div>
+   </div>
+  </div>
+  <div class="stats">
+   <div class="stat"><strong>15+</strong>Projects & Experiments</div>
+   <div class="stat"><strong>ML</strong>Predictive Models</div>
+   <div class="stat"><strong>AI</strong>Intelligent Apps</div>
+   <div class="stat"><strong>Python</strong>Core Technology</div>
+  </div>
+ </div>
+</section>
+
+<section id="skills">
+ <div class="container">
+  <h2 class="section-title">Technical Skills</h2>
+  <p class="section-sub">Technologies and concepts used across my projects.</p>
+  <div class="about-grid">
+   <div class="card"><h3>🐍 Programming & Data</h3>
+    <div class="skills">
+     <span class="skill">Python</span><span class="skill">Pandas</span><span class="skill">NumPy</span>
+     <span class="skill">Data Cleaning</span><span class="skill">EDA</span><span class="skill">Jupyter Notebook</span>
+    </div>
+   </div>
+   <div class="card"><h3>🤖 Machine Learning & AI</h3>
+    <div class="skills">
+     <span class="skill">Scikit-learn</span><span class="skill">Classification</span>
+     <span class="skill">Regression</span><span class="skill">Prediction</span>
+     <span class="skill">NLP</span><span class="skill">AI Applications</span>
+    </div>
+   </div>
+   <div class="card"><h3>📊 Visualization</h3>
+    <div class="skills">
+     <span class="skill">Matplotlib</span><span class="skill">Seaborn</span>
+     <span class="skill">Charts</span><span class="skill">Model Comparison</span>
+    </div>
+   </div>
+   <div class="card"><h3>🌐 Development</h3>
+    <div class="skills">
+     <span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span>
+     <span class="skill">APIs</span><span class="skill">Interactive Interfaces</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="container">
+  <h2 class="section-title">Featured Projects</h2>
+  <p class="section-sub">Selected projects and project ideas developed or explored through my Data Science and AI work.</p>
+  <div class="project-grid">
+
+   <div class="card project"><span class="project-number">01 • MACHINE LEARNING</span>
+    <h3>Osteoporosis Risk Prediction</h3>
+    <p>Machine-learning project for predicting osteoporosis risk from patient-related features, including preprocessing, exploratory analysis, model training, evaluation and visualization.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Classification</span><span class="tag">Healthcare Analytics</span></div>
+   </div>
+
+   <div class="card project"><span class="project-number">02 • AUTOMOTIVE ML</span>
+    <h3>Fuel Efficiency Prediction</h3>
+    <p>Predictive modeling project using automotive attributes to estimate vehicle fuel efficiency and explore relationships between vehicle characteristics and fuel consumption.</p>
+    <div class="tags"><span class="tag">Regression</span><span class="tag">EDA</span><span class="tag">Visualization</span><span class="tag">Python</span></div>
+   </div>
+
+   <div class="card project"><span class="project-number">03 • AI ASSISTANT</span>
+    <h3>Alexa-Style Voice Assistant</h3>
+    <p>A Python/Jupyter-based voice assistant concept covering speech input, command recognition, responses and automation.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">Speech</span><span class="tag">AI</span><span class="tag">Automation</span></div>
+   </div>
+
+   <div class="card project"><span class="project-number">04 • NLP</span>
+    <h3>Fake News Detection</h3>
+    <p>NLP and machine-learning project concept for classifying news content using text preprocessing, feature extraction and predictive classification.</p>
+    <div class="tags"><span class="tag">NLP</span><span class="tag">Text Classification</span><span class="tag">ML</span></div>
+   </div>
+
+   <div class="card project"><span class="project-number">05 • CYBERSECURITY</span>
+    <h3>Cyber Attack Detection</h3>
+    <p>Machine-learning project concept for analyzing network or security data and identifying patterns associated with potentially malicious activity.</p>
+    <div class="tags"><span class="tag">ML</span><span class="tag">Anomaly Detection</span><span class="tag">Cybersecurity</span></div>
+   </div>
+
+   <div class="card project"><span class="project-number">06 • NLP TOOL</span>
+    <h3>Spelling Checker</h3>
+    <p>Interactive spelling-checking application concept developed in Jupyter Notebook using Python-based text processing.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Text Processing</span></div>
+   </div>
+
+   <div class="card project"><span class="project-number">07 • SEARCH ASSISTANT</span>
+    <h3>Ask Google-Style Assistant</h3>
+    <p>An interactive Jupyter project concept designed to accept a question or search request and present a simple assistant-style response interface.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">Search</span><span class="tag">Interface</span></div>
+   </div>
+
+   <div class="card project"><span class="project-number">08 • CALLER APP CONCEPT</span>
+    <h3>Truecaller-Style Caller Identification</h3>
+    <p>A learning project concept exploring caller-information lookup, search interfaces and data-driven identification workflows.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">Data Lookup</span><span class="tag">UI</span></div>
+   </div>
+
+   <div class="card project"><span class="project-number">09 • CONVERSATIONAL AI</span>
+    <h3>ChatGPT-Style AI Assistant</h3>
+    <p>Jupyter-based conversational AI project concept exploring text input, response generation and an assistant-style user interface.</p>
+    <div class="tags"><span class="tag">AI</span><span class="tag">NLP</span><span class="tag">Python</span></div>
+   </div>
+
+   <div class="card project"><span class="project-number">10 • CREATIVE AI</span>
+    <h3>Story Teller</h3>
+    <p>Interactive AI storytelling project concept that generates stories from user-provided themes, characters or prompts.</p>
+    <div class="tags"><span class="tag">Generative AI</span><span class="tag">NLP</span><span class="tag">Python</span></div>
+   </div>
+
+   <div class="card project"><span class="project-number">11 • AEROSPACE</span>
+    <h3>Aircraft Model & Simulation</h3>
+    <p>Aircraft modeling project concept explored through Python/Jupyter, including a more realistic fighting-aircraft visualization direction.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">3D Concepts</span><span class="tag">Simulation</span></div>
+   </div>
+
+   <div class="card project"><span class="project-number">12 • ROBOTICS / UAV</span>
+    <h3>Drone Intelligence System</h3>
+    <p>Drone software and intelligence project concept combining data science, automation, sensing, decision-making and visualization.</p>
+    <div class="tags"><span class="tag">AI</span><span class="tag">Drone</span><span class="tag">Automation</span><span class="tag">Data Science</span></div>
+   </div>
+
+   <div class="card project"><span class="project-number">13 • 3D / UAV</span>
+    <h3>3D Drone Design</h3>
+    <p>Exploration of a 3D drone design workflow in a notebook environment, focused on visualizing the structure and concept of an unmanned aerial vehicle.</p>
+    <div class="tags"><span class="tag">3D</span><span class="tag">Drone Design</span><span class="tag">Python</span></div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<section id="workflow">
+ <div class="container">
+  <h2 class="section-title">My Data Science Workflow</h2>
+  <p class="section-sub">A structured approach I use when developing predictive and analytical projects.</p>
+  <div class="timeline">
+   <div class="timeline-item"><h3>01 — Understand the Problem</h3><p>Define the objective, expected output, users and success criteria.</p></div>
+   <div class="timeline-item"><h3>02 — Collect & Prepare Data</h3><p>Inspect datasets, handle missing values, clean variables and prepare features.</p></div>
+   <div class="timeline-item"><h3>03 — Explore the Data</h3><p>Use statistics and visualizations to understand patterns, relationships and distributions.</p></div>
+   <div class="timeline-item"><h3>04 — Build Models</h3><p>Train suitable machine-learning algorithms and compare their measured performance.</p></div>
+   <div class="timeline-item"><h3>05 — Evaluate & Communicate</h3><p>Evaluate results with appropriate metrics and communicate findings using clear charts and reports.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="education">
+ <div class="container">
+  <h2 class="section-title">Education & Learning</h2>
+  <div class="card">
+   <h3>🎓 Data Science and Artificial Intelligence</h3>
+   <p>Focused learning in Python, data analysis, machine learning, artificial intelligence, visualization and practical project development.</p>
+   <p><strong>Batch:</strong> KPST-JUN2025-DSAI-1</p>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <h2 class="section-title">Let's Connect</h2>
+  <p class="section-sub">Interested in data, AI, machine learning or collaborative projects? Connect with me through the links below.</p>
+  <div class="contact-grid">
+   <div class="card">
+    <div class="contact-item"><strong>📧 Email</strong><br><a href="mailto:hishireen21@gmail.com" style="color:var(--accent)">hishireen21@gmail.com</a></div>
+    <div class="contact-item"><strong>💼 LinkedIn</strong><br><span style="color:var(--muted)">Add your LinkedIn profile URL</span></div>
+    <div class="contact-item"><strong>💻 GitHub</strong><br><span style="color:var(--muted)">Add your GitHub profile URL</span></div>
+   </div>
+   <div class="card">
+    <h3>🚀 Currently Building</h3>
+    <p>Machine-learning projects, AI assistants, predictive analytics applications and interactive Python/Jupyter projects.</p>
+    <a class="btn primary" href="#home">Back to Top ↑</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div style="font-size:25px;color:#bd6687;letter-spacing:10px;margin-bottom:8px">❀ ✿ ❀</div>
+ © 2026 Shireen Khan • Data Scientist Portfolio • Made with flowers & code
+</footer>
+</body>
+</html>
